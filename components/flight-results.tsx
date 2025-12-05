@@ -4,7 +4,7 @@ import { useState, useEffect } from "react"
 import { useRouter, useSearchParams } from "next/navigation"
 import { Card } from "@/components/ui/card"
 import { Button } from "@/components/ui/button"
-import { Clock, Plane, MapPin } from "lucide-react"
+import { Plane, MapPin } from "lucide-react"
 
 interface Flight {
   _id?: string
@@ -239,52 +239,55 @@ export default function FlightResults() {
             flights.map((flight) => (
               <Card
                 key={flight._id || flight.id}
-                className={`p-6 border cursor-pointer transition-all ${
+                className={`p-4 sm:p-6 border cursor-pointer transition-all ${
                   selectedFlight === flight.id ? "border-accent bg-accent/5" : "border-border hover:border-primary"
                 }`}
               >
-                <div className="flex flex-col md:flex-row items-start md:items-center justify-between gap-6">
-                  {/* Airline Info */}
-                  <div className="flex items-center gap-4">
-                    <div className="w-12 h-12 rounded-full bg-primary/10 flex items-center justify-center">
-                      <Plane className="w-6 h-6 text-primary" />
+                <div className="flex flex-col gap-4 sm:gap-6">
+                  {/* Airline Info - Mobile Stack */}
+                  <div className="flex items-center justify-between sm:gap-4">
+                    <div className="flex items-center gap-2 sm:gap-4">
+                      <div className="w-10 h-10 sm:w-12 sm:h-12 rounded-full bg-primary/10 flex items-center justify-center flex-shrink-0">
+                        <Plane className="w-5 h-5 sm:w-6 sm:h-6 text-primary" />
+                      </div>
+                      <div className="min-w-0">
+                        <p className="font-semibold text-sm sm:text-base text-foreground truncate">{flight.airline}</p>
+                        <p className="text-xs text-muted-foreground">{flight.airlineCode}</p>
+                      </div>
                     </div>
-                    <div>
-                      <p className="font-semibold text-foreground">{flight.airline}</p>
-                      <p className="text-xs text-muted-foreground">{flight.airlineCode}</p>
-                    </div>
-                  </div>
-
-                  {/* Flight Timeline */}
-                  <div className="flex-1 flex items-center gap-4 px-4">
-                    <div className="text-center min-w-[80px]">
-                      <p className="text-2xl font-bold text-foreground">{flight.departTime}</p>
-                      <p className="text-sm text-muted-foreground">{flight.departure}</p>
-                    </div>
-                    <div className="flex-1 flex flex-col items-center gap-2">
-                      <div className="w-full h-px bg-border" />
-                      <p className="text-xs text-muted-foreground flex items-center gap-1 whitespace-nowrap">
-                        <Clock className="w-3 h-3" />
-                        {flight.duration}
-                        {flight.stops > 0 && ` • ${flight.stops} stop${flight.stops > 1 ? "s" : ""}`}
+                    <div className="text-right flex-shrink-0">
+                      <p className="text-xs text-muted-foreground">from</p>
+                      <p className="text-xl sm:text-2xl md:text-3xl font-bold text-accent">
+                        ₹{flight.price.toLocaleString("en-IN")}
                       </p>
                     </div>
-                    <div className="text-center min-w-[80px]">
-                      <p className="text-2xl font-bold text-foreground">{flight.arrivalTime}</p>
-                      <p className="text-sm text-muted-foreground">{flight.arrival}</p>
+                  </div>
+
+                  {/* Flight Timeline - Responsive */}
+                  <div className="grid grid-cols-3 gap-2 sm:gap-3 md:flex md:items-center md:gap-4">
+                    <div className="text-center">
+                      <p className="text-lg sm:text-2xl font-bold text-foreground">{flight.departTime}</p>
+                      <p className="text-xs sm:text-sm text-muted-foreground truncate">{flight.departure}</p>
+                    </div>
+                    <div className="flex flex-col items-center justify-center gap-1 col-span-1">
+                      <div className="w-full h-px bg-border" />
+                      <p className="text-xs whitespace-nowrap text-muted-foreground">
+                        {flight.duration}
+                        {flight.stops > 0 && ` • ${flight.stops} stop`}
+                      </p>
+                    </div>
+                    <div className="text-center">
+                      <p className="text-lg sm:text-2xl font-bold text-foreground">{flight.arrivalTime}</p>
+                      <p className="text-xs sm:text-sm text-muted-foreground truncate">{flight.arrival}</p>
                     </div>
                   </div>
 
-                  {/* Price and Action */}
-                  <div className="flex items-end gap-4 md:flex-col md:items-end w-full md:w-auto">
-                    <div className="flex-1 md:flex-none text-right">
-                      <p className="text-xs text-muted-foreground">from</p>
-                      <p className="text-3xl font-bold text-accent">₹{flight.price.toLocaleString("en-IN")}</p>
-                      <p className="text-xs text-muted-foreground mt-1">{flight.seats} seats left</p>
-                    </div>
+                  {/* Seats & Button */}
+                  <div className="flex items-center justify-between gap-3">
+                    <p className="text-xs sm:text-sm text-muted-foreground">{flight.seats} seats left</p>
                     <Button
                       onClick={() => handleSelect(flight.id)}
-                      className="bg-primary text-primary-foreground hover:bg-primary/90 whitespace-nowrap px-6 py-2"
+                      className="bg-primary text-primary-foreground hover:bg-primary/90 whitespace-nowrap px-4 sm:px-6 py-2 text-sm sm:text-base"
                     >
                       Select
                     </Button>

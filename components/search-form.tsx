@@ -49,9 +49,9 @@ export default function SearchForm() {
   }
 
   return (
-    <Card className="bg-card p-8 border border-border rounded-lg shadow-lg">
-      <div className="mb-6 flex gap-4">
-        <label className="flex items-center gap-2 cursor-pointer">
+    <Card className="bg-card p-4 sm:p-6 md:p-8 border border-border rounded-lg shadow-lg">
+      <div className="mb-4 sm:mb-6 flex flex-col sm:flex-row gap-3 sm:gap-4">
+        <label className="flex items-center gap-2 cursor-pointer text-sm sm:text-base">
           <input
             type="radio"
             value="roundtrip"
@@ -61,7 +61,7 @@ export default function SearchForm() {
           />
           <span className="font-medium">Round Trip</span>
         </label>
-        <label className="flex items-center gap-2 cursor-pointer">
+        <label className="flex items-center gap-2 cursor-pointer text-sm sm:text-base">
           <input
             type="radio"
             value="oneway"
@@ -73,18 +73,18 @@ export default function SearchForm() {
         </label>
       </div>
 
-      <form onSubmit={handleSubmit} className="space-y-4">
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-5 gap-4">
+      <form onSubmit={handleSubmit} className="space-y-3 sm:space-y-4">
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-3 sm:gap-4">
           {/* From */}
-          <div className="space-y-2">
-            <label className="text-sm font-medium flex items-center gap-2">
-              <MapPin className="w-4 h-4" />
+          <div className="space-y-1 sm:space-y-2">
+            <label className="text-xs sm:text-sm font-medium flex items-center gap-2">
+              <MapPin className="w-3 h-3 sm:w-4 sm:h-4" />
               From
             </label>
             <select
               value={formData.from}
               onChange={(e) => setFormData({ ...formData, from: e.target.value })}
-              className="w-full px-3 py-2 border border-border rounded-md bg-input text-foreground"
+              className="w-full px-2 sm:px-3 py-2 border border-border rounded-md bg-input text-foreground text-sm"
             >
               <option value="">Select city</option>
               {INDIAN_CITIES.map((city) => (
@@ -96,15 +96,15 @@ export default function SearchForm() {
           </div>
 
           {/* To */}
-          <div className="space-y-2">
-            <label className="text-sm font-medium flex items-center gap-2">
-              <MapPin className="w-4 h-4" />
+          <div className="space-y-1 sm:space-y-2">
+            <label className="text-xs sm:text-sm font-medium flex items-center gap-2">
+              <MapPin className="w-3 h-3 sm:w-4 sm:h-4" />
               To
             </label>
             <select
               value={formData.to}
               onChange={(e) => setFormData({ ...formData, to: e.target.value })}
-              className="w-full px-3 py-2 border border-border rounded-md bg-input text-foreground"
+              className="w-full px-2 sm:px-3 py-2 border border-border rounded-md bg-input text-foreground text-sm"
             >
               <option value="">Select city</option>
               {INDIAN_CITIES.map((city) => (
@@ -116,49 +116,49 @@ export default function SearchForm() {
           </div>
 
           {/* Depart Date */}
-          <div className="space-y-2">
-            <label className="text-sm font-medium flex items-center gap-2">
-              <Calendar className="w-4 h-4" />
+          <div className="space-y-1 sm:space-y-2">
+            <label className="text-xs sm:text-sm font-medium flex items-center gap-2">
+              <Calendar className="w-3 h-3 sm:w-4 sm:h-4" />
               Depart
             </label>
             <input
               type="date"
               value={formData.departDate}
               onChange={(e) => setFormData({ ...formData, departDate: e.target.value })}
-              className="w-full px-3 py-2 border border-border rounded-md bg-input text-foreground"
+              className="w-full px-2 sm:px-3 py-2 border border-border rounded-md bg-input text-foreground text-sm"
             />
           </div>
 
           {/* Return Date */}
           {tripType === "roundtrip" && (
-            <div className="space-y-2">
-              <label className="text-sm font-medium flex items-center gap-2">
-                <Calendar className="w-4 h-4" />
+            <div className="space-y-1 sm:space-y-2">
+              <label className="text-xs sm:text-sm font-medium flex items-center gap-2">
+                <Calendar className="w-3 h-3 sm:w-4 sm:h-4" />
                 Return
               </label>
               <input
                 type="date"
                 value={formData.returnDate}
                 onChange={(e) => setFormData({ ...formData, returnDate: e.target.value })}
-                className="w-full px-3 py-2 border border-border rounded-md bg-input text-foreground"
+                className="w-full px-2 sm:px-3 py-2 border border-border rounded-md bg-input text-foreground text-sm"
               />
             </div>
           )}
 
           {/* Passengers */}
-          <div className="space-y-2">
-            <label className="text-sm font-medium flex items-center gap-2">
-              <Users className="w-4 h-4" />
+          <div className="space-y-1 sm:space-y-2">
+            <label className="text-xs sm:text-sm font-medium flex items-center gap-2">
+              <Users className="w-3 h-3 sm:w-4 sm:h-4" />
               Passengers
             </label>
             <select
               value={formData.passengers}
               onChange={(e) => setFormData({ ...formData, passengers: e.target.value })}
-              className="w-full px-3 py-2 border border-border rounded-md bg-input text-foreground"
+              className="w-full px-2 sm:px-3 py-2 border border-border rounded-md bg-input text-foreground text-sm"
             >
               {[1, 2, 3, 4, 5, 6].map((num) => (
                 <option key={num} value={num}>
-                  {num} {num === 1 ? "Passenger" : "Passengers"}
+                  {num} {num === 1 ? "Pax" : "Pax"}
                 </option>
               ))}
             </select>
@@ -167,7 +167,7 @@ export default function SearchForm() {
 
         <Button
           type="submit"
-          className="w-full bg-accent text-accent-foreground hover:bg-accent/90 py-6 font-semibold text-lg"
+          className="w-full bg-accent text-accent-foreground hover:bg-accent/90 py-4 sm:py-5 lg:py-6 font-semibold text-base sm:text-lg"
           onClick={() => console.log("Search Flights button clicked")}
         >
           Search Flights

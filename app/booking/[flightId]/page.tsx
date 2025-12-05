@@ -91,14 +91,14 @@ export default function BookingPage() {
     <main className="min-h-screen bg-background flex flex-col">
       <Header />
 
-      <div className="flex-1 max-w-6xl w-full mx-auto px-4 py-8">
+      <div className="flex-1 max-w-6xl w-full mx-auto px-3 sm:px-4 lg:px-6 py-6 sm:py-8 lg:py-10">
         {/* Progress Steps */}
-        <div className="mb-8 flex items-center gap-4">
-          <Link href="/" className="flex items-center gap-2 text-primary hover:text-primary/80">
-            <ChevronLeft className="w-5 h-5" />
-            Back
+        <div className="mb-6 sm:mb-8 flex items-center gap-3 sm:gap-4">
+          <Link href="/" className="flex items-center gap-2 text-primary hover:text-primary/80 text-sm sm:text-base">
+            <ChevronLeft className="w-4 h-4 sm:w-5 sm:h-5" />
+            <span className="hidden sm:inline">Back</span>
           </Link>
-          <div className="flex-1 flex gap-4">
+          <div className="flex-1 flex gap-2 sm:gap-4">
             {(["seats", "passengers", "review"] as const).map((step, idx) => (
               <div
                 key={step}
@@ -115,15 +115,13 @@ export default function BookingPage() {
         </div>
 
         {/* Content */}
-        <div className="grid grid-cols-1 lg:grid-cols-3 gap-8">
-          <div className="lg:col-span-2">
+        <div className="grid grid-cols-1 lg:grid-cols-3 gap-6 lg:gap-8">
+          <div className="lg:col-span-2 min-w-0">
             {currentStep === "seats" && (
               <SeatSelector
                 selectedSeats={selectedSeats}
                 onSelectSeats={setSelectedSeats}
-                onNext={() => {
-                  setCurrentStep("passengers")
-                }}
+                onNext={() => setCurrentStep("passengers")}
               />
             )}
             {currentStep === "passengers" && (
@@ -136,15 +134,17 @@ export default function BookingPage() {
               />
             )}
             {currentStep === "review" && (
-              <div className="bg-card border border-border rounded-lg p-8 space-y-6">
+              <div className="bg-card border border-border rounded-lg p-4 sm:p-6 lg:p-8 space-y-6">
                 <div>
-                  <h2 className="text-2xl font-bold mb-2">Review Your Booking</h2>
-                  <p className="text-muted-foreground">Verify all details before proceeding to payment</p>
+                  <h2 className="text-xl sm:text-2xl lg:text-3xl font-bold mb-2">Review Your Booking</h2>
+                  <p className="text-xs sm:text-sm text-muted-foreground">
+                    Verify all details before proceeding to payment
+                  </p>
                 </div>
                 <div className="space-y-4">
                   <div className="pb-4 border-b border-border">
-                    <h3 className="font-semibold mb-3 text-lg">Flight Details</h3>
-                    <div className="grid grid-cols-2 gap-4 text-sm">
+                    <h3 className="font-semibold mb-3 text-base sm:text-lg">Flight Details</h3>
+                    <div className="grid grid-cols-2 gap-3 sm:gap-4 text-xs sm:text-sm">
                       <div>
                         <p className="text-muted-foreground">Airline</p>
                         <p className="font-semibold">{flight.airline}</p>
@@ -164,14 +164,14 @@ export default function BookingPage() {
                     </div>
                   </div>
                   <div className="pb-4 border-b border-border">
-                    <h3 className="font-semibold mb-3 text-lg">Selected Seats</h3>
-                    <p className="text-accent font-semibold text-lg">{selectedSeats.join(", ")}</p>
+                    <h3 className="font-semibold mb-3 text-base sm:text-lg">Selected Seats</h3>
+                    <p className="text-accent font-semibold text-base sm:text-lg">{selectedSeats.join(", ")}</p>
                   </div>
                   <div className="pb-4 border-b border-border">
-                    <h3 className="font-semibold mb-3 text-lg">Passengers</h3>
-                    <ul className="space-y-2">
+                    <h3 className="font-semibold mb-3 text-base sm:text-lg">Passengers</h3>
+                    <ul className="space-y-2 text-xs sm:text-sm">
                       {passengers.map((p, idx) => (
-                        <li key={idx} className="text-sm flex justify-between">
+                        <li key={idx} className="flex justify-between">
                           <span>{p.name}</span>
                           <span className="text-muted-foreground">({p.type})</span>
                         </li>
@@ -179,17 +179,23 @@ export default function BookingPage() {
                     </ul>
                   </div>
                   <div className="pt-4 border-t border-border">
-                    <div className="flex justify-between items-center mb-6">
-                      <span className="text-lg font-semibold">Total Price:</span>
-                      <span className="text-3xl font-bold text-accent">₹{flight.price * selectedSeats.length}</span>
+                    <div className="flex flex-col sm:flex-row justify-between items-start sm:items-center mb-4 sm:mb-6">
+                      <span className="text-base sm:text-lg font-semibold">Total Price:</span>
+                      <span className="text-2xl sm:text-3xl font-bold text-accent">
+                        ₹{flight.price * selectedSeats.length}
+                      </span>
                     </div>
-                    <div className="flex gap-4">
-                      <Button onClick={() => setCurrentStep("passengers")} variant="outline" className="flex-1 py-6">
+                    <div className="flex flex-col sm:flex-row gap-3 sm:gap-4">
+                      <Button
+                        onClick={() => setCurrentStep("passengers")}
+                        variant="outline"
+                        className="flex-1 py-5 sm:py-6 text-sm sm:text-base"
+                      >
                         Back
                       </Button>
                       <Button
                         onClick={handleProceedToPayment}
-                        className="flex-1 bg-accent text-accent-foreground hover:bg-accent/90 py-6 font-semibold"
+                        className="flex-1 bg-accent text-accent-foreground hover:bg-accent/90 py-5 sm:py-6 font-semibold text-sm sm:text-base"
                       >
                         Proceed to Payment
                       </Button>
@@ -200,8 +206,8 @@ export default function BookingPage() {
             )}
           </div>
 
-          {/* Sidebar Summary */}
-          <div>
+          {/* Sidebar Summary - Sticky on desktop */}
+          <div className="lg:sticky lg:top-20 h-fit">
             <BookingSummary
               selectedSeats={selectedSeats}
               passengers={passengers}

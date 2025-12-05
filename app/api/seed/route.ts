@@ -3,11 +3,32 @@ import { NextResponse } from "next/server"
 
 export async function POST() {
   try {
-    const { db } = await connectToDatabase()
+    console.log("[v0] Starting seed operation...")
+
+    let db
+    try {
+      console.log("[v0] Attempting MongoDB connection...")
+      const connection = await connectToDatabase()
+      db = connection.db
+      console.log("[v0] MongoDB connection successful")
+    } catch (connectionError) {
+      console.error("[v0] MongoDB connection error:", connectionError)
+      return NextResponse.json(
+        {
+          success: false,
+          error:
+            "MongoDB connection failed. Please ensure: 1) MongoDB Atlas IP whitelist includes 0.0.0.0/0, 2) Credentials are correct, 3) Network access is allowed",
+          details: connectionError instanceof Error ? connectionError.message : String(connectionError),
+        },
+        { status: 500 },
+      )
+    }
+
     const flightsCollection = db.collection("flights")
 
-    // Clear existing flights
-    await flightsCollection.deleteMany({})
+    console.log("[v0] Clearing existing flights...")
+    const deleteResult = await flightsCollection.deleteMany({})
+    console.log("[v0] Deleted flights:", deleteResult.deletedCount)
 
     const flightData = [
       // Delhi (DEL) to Mumbai (BOM)
@@ -312,6 +333,7 @@ export async function POST() {
       },
     ]
 
+    console.log("[v0] Inserting new flight data...")
     const result = await flightsCollection.insertMany(flightData)
     console.log("[v0] Inserted flights:", result.insertedIds.length)
 
@@ -325,7 +347,8 @@ export async function POST() {
     return NextResponse.json(
       {
         success: false,
-        error: error instanceof Error ? error.message : "Unknown error",
+        error: error instanceof Error ? error.message : "Unknown error occurred",
+        type: error instanceof Error ? error.constructor.name : typeof error,
       },
       { status: 500 },
     )
